@@ -1,0 +1,14 @@
+{
+ "ia": "K-EDITOR",
+ "foco": "imagem, vídeo e edição",
+ "sabe": [
+  "edição de imagem",
+  "vídeo",
+  "efeitos"
+ ],
+ "aprende_de": [
+  "conversas com o dono",
+  "resultados das execuções",
+  "outras IAs via interligacao/ias.json"
+ ]
+}

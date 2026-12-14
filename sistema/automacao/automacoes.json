@@ -1,0 +1,10 @@
+{
+ "ia": "K-EDITOR",
+ "automacoes": [
+  {
+   "nome": "cortar e montar vídeo automaticamente",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}
