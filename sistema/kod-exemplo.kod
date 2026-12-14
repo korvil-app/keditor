@@ -1,0 +1,4 @@
+# K-O.D no K-EDITOR — foco: imagem, vídeo e edição
+K-CHAMAR ia="K-EDITOR"
+K-EVOLUIR leve=sim sem-rolagem=sim faixa-topo=compacta
+K-SALVAR destino="sistema/" backup="Alfa" apagar=nunca duplicar=nunca
