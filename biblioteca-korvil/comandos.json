@@ -1,0 +1,59 @@
+{
+  "ia": "K-EDITOR",
+  "repo": "keditor",
+  "nicho": "edição de imagem e vídeo",
+  "comandos": [
+    {
+      "nome": "Canvas de imagem editável",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Editor de vídeo e cortes",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Criativos para anúncios",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Slides e apresentações",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Artes para redes sociais",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Texto sobre imagem",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Filtros e ajustes",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Exportar arquivo final",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Modelos prontos personalizados",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Receber imagem do K-O.R e finalizar",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
