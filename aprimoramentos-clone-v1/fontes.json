@@ -1,0 +1,36 @@
+{
+  "repo": "keditor",
+  "observacao": "so URLs oficiais confirmadas na pesquisa; funcao resumida em palavras nossas, sem copiar texto, logo ou codigo fechado",
+  "fontes": [
+    {
+      "fonte": "Gemini video",
+      "url": "https://gemini.google.com/videos",
+      "funcao_resumida": "geracao de video com Veo no Gemini, segundo titulo oficial da pagina"
+    },
+    {
+      "fonte": "Google blog Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/?linkId=64604864",
+      "funcao_resumida": "edicao de imagem por objeto, fundo transparente, consistencia e edicoes em varias voltas"
+    },
+    {
+      "fonte": "OpenAI image generation",
+      "url": "https://openai.com/index/introducing-4o-image-generation/",
+      "funcao_resumida": "gerar e transformar imagem a partir de texto e de imagem enviada, refinando na conversa"
+    },
+    {
+      "fonte": "OpenAI Sora",
+      "url": "https://openai.com/index/launching-sora-responsibly/",
+      "funcao_resumida": "geracao de video; a pagina avisa que o produto Sora nao esta mais disponivel desde 2026-04-26"
+    },
+    {
+      "fonte": "Meta Muse Image",
+      "url": "https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/",
+      "funcao_resumida": "gerar e editar imagem no Meta AI a partir de descricao ou foto existente, refinando no contexto"
+    },
+    {
+      "fonte": "xAI Grok system card",
+      "url": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf",
+      "funcao_resumida": "Grok com ferramenta de gerar imagem via Grok Imagine nas superficies citadas no documento oficial"
+    }
+  ]
+}
