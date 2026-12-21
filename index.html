@@ -99,6 +99,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 #ovCaption{position:absolute;left:8%;right:8%;bottom:4%;text-align:center;font-weight:700;font-size:clamp(.8rem,3.4vw,1.1rem);background:rgba(0,0,0,.55);border-radius:8px;padding:5px 10px;pointer-events:none;z-index:3;display:none}
 #ovSticker{position:absolute;top:9%;right:7%;font-size:clamp(1.8rem,7vw,3.4rem);text-shadow:0 2px 10px #000;pointer-events:none;z-index:3}
 #preview #ovLogo{position:absolute;left:10px;top:10px;width:36px;height:36px;border-radius:50%;object-fit:cover;opacity:.94;z-index:3}
+.lane[data-lane=layer]{min-height:58px}.clip.type-text{bottom:51%}.clip.type-caption{top:51%}.clip.type-sticker{bottom:51%}
+.clip.disabled{opacity:.36;filter:grayscale(.85);border:2px dashed rgba(255,255,255,.65)}
+.clip.disabled .fn{text-decoration:line-through}
+#duckBadge{position:absolute;left:10px;bottom:10px;z-index:4;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:700;display:none;pointer-events:none;max-width:82%}
 #fsBtn{position:absolute;right:14px;bottom:12px;z-index:5;width:42px;height:42px;display:grid;place-items:center;font-size:1.25rem;color:#fff;text-shadow:0 1px 6px #000}
 .transport{display:flex;align-items:center;padding:4px 14px 0;background:var(--bg)}
 .transport .side{width:44px;height:44px;display:grid;place-items:center;font-size:1.15rem;color:#ddd}
@@ -328,6 +332,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <div id="ovSticker"></div>
       <div id="ovText"></div>
       <div id="ovCaption"></div>
+      <div id="duckBadge"></div>
       <button id="fsBtn" aria-label="Tela cheia">⛶</button>
     </div>
     <!-- MÍDIA / GALERIA -->
@@ -366,7 +371,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <div id="tracks"></div>
       <div id="playhead"></div>
     </div></div>
-    <div class="tl-zoom"><span>Zoom</span><input type="range" id="zoom" min="8" max="70" value="26"><span id="zoomLab"></span></div>
+    <div class="tl-zoom"><span>Zoom</span><input type="range" id="zoom" min="2" max="70" value="26"><span id="zoomLab"></span></div>
   </div>
   <nav class="tool-bar" id="toolBar" aria-label="Ferramentas de edição"></nav>
   <nav class="tool-bar hidden" id="clipBar" aria-label="Ferramentas do clipe selecionado"></nav>
@@ -410,13 +415,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <button class="cam-side" id="camFlip2" aria-label="Virar câmera">🔄</button>
     </div>
     <div class="cam-actions" id="camActions">
-      <div class="tpl-label">Modelo pronto da edição (K-TP)</div>
+      <div class="tpl-label">Modelo profissional da edição (K-TP) — transições, música sem direitos autorais e ducking nas falas</div>
       <div class="tpl-row" id="tplRow"></div>
       <button class="btn ai" id="autoEditBtn">✦ Editar com o K-EDITOR</button>
       <button class="btn sec" id="camSaveBtn">⬇ Salvar o vídeo gravado</button>
       <button class="btn sec" id="camAgainBtn">Gravar de novo</button>
     </div>
-    <p class="cam-note">Ao tocar em “Editar com o K-EDITOR”, a edição pronta aparece na linha do tempo no padrão dos seus vídeos de treino — e você pode mexer em tudo depois. Nesta página, o reconhecimento do treinador e dos alunos é uma demonstração local.</p>
+    <p class="cam-note">Ao tocar em “Editar com o K-EDITOR”, a edição profissional aparece na linha do tempo: melhores partes, transições, música de treino sem direitos autorais abaixando nas suas falas e nas dos alunos, som do ambiente baixado e trechos escuros/feios translúcidos na mesma linha do tempo (fora da edição visível, toque em Ativar para usar). No Treinamento Personalizado, cada série fica do começo ao fim. Nesta página, o reconhecimento do treinador e dos alunos é uma demonstração local.</p>
   </div>
 </div>
 
@@ -427,6 +432,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <p>Eu edito imagem e vídeo no fluxo Forja → K-EDITOR → Ômega. Vire o celular: a tela gira junto, na vertical ou na horizontal. O que quer fazer?</p>
   <div class="chips">
     <button class="chip" data-ai="treino">● Gravar treino (K-TP)</button>
+    <button class="chip" data-ai="modelos">✦ Modelos profissionais</button>
     <button class="chip" data-ai="new">＋ Criar Novo</button>
     <button class="chip" data-ai="text">Adicionar texto</button>
     <button class="chip" data-ai="filter">Aplicar filtro</button>
@@ -465,9 +471,9 @@ var FILTERS=[
  {name:"Quente",css:"sepia(.5) saturate(1.3)"},{name:"Frio",css:"hue-rotate(25deg) saturate(1.2)"},
  {name:"Retrô",css:"sepia(.7) contrast(.9) brightness(1.05)"},{name:"Neon",css:"saturate(2.2) hue-rotate(-15deg)"}
 ];
-var TRANSITIONS=["Nenhuma","Fade","Deslizar","Zoom","Girar","Dissolver"];
+var TRANSITIONS=["Nenhuma","Corte seco","Fade","Dissolver","Deslizar","Deslizar p/ cima","Zoom","Zoom suave","Girar","Flash","Desfoque"];
 var STICKERS=["★","♥","●","▲","✦","⚡","♪","☀","☾","✿","⬟","➤"];
-var TRACKS=[{id:"video",label:"Vídeo",icon:"🎬"},{id:"layer",label:"Camada",icon:"▦"},{id:"audio",label:"Áudio",icon:"♪"}];
+var TRACKS=[{id:"video",label:"Vídeo",icon:"🎬"},{id:"layer",label:"Camada",icon:"▦"},{id:"audio",label:"Fala / ambiente",icon:"🎙"},{id:"music",label:"Música treino",icon:"♫"}];
 var RATIOS=[
  {r:"16:9",icon:"▶",color:"#ff3b30",bg:"#3a2320"},
  {r:"9:16",icon:"♪",color:"#fff",bg:"#2b2b2b"},
@@ -475,17 +481,30 @@ var RATIOS=[
  {r:"4:3",box:[40,30]},{r:"3:4",box:[30,40]},{r:"4:5",box:[32,40]},{r:"2.35:1",box:[46,20]}
 ];
 function clip(track,type,label,start,dur,extra){
-  var c={id:uid++,track:track,type:type,label:label,start:start,dur:dur,filter:0,trans:"Nenhuma",speed:1,volume:80,reverse:false,curve:"Linear"};
+  var c={id:uid++,track:track,type:type,label:label,start:start,dur:dur,filter:0,trans:"Nenhuma",transDur:0.5,speed:1,volume:80,reverse:false,curve:"Linear",enabled:true,speech:false,ducking:false,royaltyFree:false,brighten:false,reason:""};
   if(extra)for(var k in extra)c[k]=extra[k];
   return c;
 }
 function seedClips(name,sceneIdx){
+  var S=function(i){return SCENES[(sceneIdx+i)%SCENES.length]};
   return [
-    clip("video","scene",SCENES[sceneIdx].name,0,6,{scene:sceneIdx,file:"VID_"+name+"_085842453.mp4"}),
-    clip("video","scene",SCENES[(sceneIdx+2)%SCENES.length].name,6,6,{scene:(sceneIdx+2)%SCENES.length,trans:"Fade",file:"VID_"+name+"_091204118.mp4"}),
-    clip("layer","text",name,1,4,{text:"TREINO K-TP"}),
-    clip("layer","caption","Legenda",7,4,{text:"Bora, mais uma repetição!"}),
-    clip("audio","audio","Trilha do treino",0,12,{})
+    clip("video","scene","Abertura — treinador falando",0,4,{scene:sceneIdx,trans:"Zoom",transDur:0.6,speech:true,volume:90,file:"VID_"+name+"_085842453.mp4"}),
+    clip("video","scene","Série completa — começo ao fim",4,6,{scene:(sceneIdx+2)%SCENES.length,trans:"Deslizar",transDur:0.5,volume:8,file:"VID_"+name+"_091204118.mp4"}),
+    clip("video","scene","Parte escura / feia — fora da edição",10,2,{scene:(sceneIdx+1)%SCENES.length,trans:"Corte seco",enabled:false,reason:"Parte escura / feia — fora da edição",volume:8,file:"VID_"+name+"_091733020.mp4"}),
+    clip("video","scene","Melhores repetições do exercício",12,4,{scene:(sceneIdx+3)%SCENES.length,trans:"Flash",transDur:0.35,speed:0.5,volume:8,file:"VID_"+name+"_092015441.mp4"}),
+    clip("video","scene","Encerramento — treinador falando",16,2,{scene:sceneIdx,trans:"Dissolver",transDur:0.7,speech:true,volume:90,file:"VID_"+name+"_092400118.mp4"}),
+    clip("layer","text",name,0.3,3.4,{text:"TREINO K-TP"}),
+    clip("layer","caption","Legenda",0.4,3.2,{text:"Bora começar o treino de hoje!"}),
+    clip("layer","caption","Legenda",12.4,3.2,{text:"Controla o movimento, mais uma!"}),
+    clip("audio","audio","Fala do treinador — música do ambiente baixada",0,4,{speech:true,volume:90}),
+    clip("audio","audio","Som do ambiente baixado (evitar direito autoral)",4,6,{volume:8}),
+    clip("audio","audio","Som da parte fora — translúcido",10,2,{volume:8,enabled:false,reason:"Parte escura / feia — fora da edição"}),
+    clip("audio","audio","Som do ambiente baixado (evitar direito autoral)",12,4,{volume:8}),
+    clip("audio","audio","Fala do treinador — música do ambiente baixada",16,2,{speech:true,volume:90}),
+    clip("music","audio","Música de treino sem direitos autorais — abaixada p/ fala (ducking)",0,4,{volume:12,ducking:true,royaltyFree:true}),
+    clip("music","audio","Música de treino sem direitos autorais",4,6,{volume:38,ducking:true,royaltyFree:true}),
+    clip("music","audio","Música de treino sem direitos autorais",12,4,{volume:38,ducking:true,royaltyFree:true}),
+    clip("music","audio","Música de treino sem direitos autorais — abaixada p/ fala (ducking)",16,2,{volume:12,ducking:true,royaltyFree:true})
   ];
 }
 function mkProj(name,dateLabel,ratio,durSec,sizeKB,sceneIdx){
@@ -501,7 +520,7 @@ var projects=[
  mkProj("20261103","2026.11.03  PM 18:10","9:16",31*60+40,36.8,2)
 ];
 var cur=null,selId=null,playhead=0,playing=false,pxPerSec=26,undoStack=[],redoStack=[],lastClipShown=null;
-var sortMode="data",picked={},soundOn=true,mediaTab="tudo";
+var sortMode="data",picked={},soundOn=true,mediaTab="tudo",duckingOn=true;
 function projDur(p){return p.clips.reduce(function(m,c){return Math.max(m,c.start+c.dur)},0)}
 function sizeLabel(p){return p.sizeKB>=1024?(p.sizeKB/1024).toFixed(1).replace(".",",")+" MB":p.sizeKB.toFixed(1).replace(".",",")+" KB"}
 /* ---------- INICIAL ---------- */
@@ -658,15 +677,17 @@ $("#crownBtn").onclick=function(){
   $("#premNew").onclick=function(){closeSheet();openCreate()};
 };
 $("#tutBtn").onclick=function(){
-  openSheet("<h3>Tutoriais</h3><p>1) Criar Novo e escolha a proporção (9:16 para TikTok/Reels). 2) Na Mídia, escolha vídeos e fotos do aparelho. 3) Toque num clipe da linha do tempo para Deletar, Separar, Volume, Velocidade, Curva e Reverso. 4) No menu ☰ do editor, setor K-TP → Gravar treino → Editar com o K-EDITOR monta a edição pronta.</p>");
+  openSheet("<h3>Tutoriais</h3><p>1) Criar Novo e escolha a proporção (9:16 para TikTok/Reels). 2) Na Mídia, escolha vídeos e fotos do aparelho. 3) Toque num clipe da linha do tempo para Ativar/ocultar, Deletar, Separar, Volume, Velocidade, Curva e Reverso. 4) No menu ☰ do editor, setor K-TP → Gravar treino → escolha o modelo profissional → Editar com o K-EDITOR: melhores partes, transições, música de treino sem direitos autorais abaixando nas falas (ducking), som do ambiente baixado e trechos escuros/feios translúcidos na linha do tempo, fora da edição visível.</p>");
 };
 $("#helpBtn").onclick=function(){
-  openSheet("<h3>Ajuda</h3><p>Vire o celular: o editor gira junto, vertical ou horizontal. Projeto novo abre a galeria; projeto da lista abre direto na linha do tempo como ficou. O ícone da IA no canto inferior direito executa os comandos de edição.</p>");
+  openSheet("<h3>Ajuda</h3><p>Vire o celular: o editor gira junto, vertical ou horizontal. Projeto novo abre a galeria; projeto da lista abre direto na linha do tempo como ficou. Trecho translúcido (◐) está fora da edição visível, mas continua na linha do tempo: toque nele e em Ativar para usar. A música de treino é sem direitos autorais e abaixa sozinha nas falas; o som do ambiente fica baixado. O ícone da IA no canto inferior direito executa os comandos de edição.</p>");
 };
 $("#soundBtn").onclick=function(){
   soundOn=!soundOn;
   this.firstChild.textContent=soundOn?"🔊":"🔇";
   $("#soundDot").style.display=soundOn?"":"none";
+  if(!soundOn&&typeof stopMusic==="function")stopMusic();
+  if(cur&&typeof updatePreview==="function")updatePreview();
   toast(soundOn?"Som ligado":"Som desligado");
 };
 </script>
@@ -682,6 +703,7 @@ var MAIN_TOOLS=[
  {id:"tts",label:"Texto em<br>voz",icon:"🗣"}
 ];
 var CLIP_TOOLS=[
+ {id:"toggle",label:"Ativar",icon:"◐"},
  {id:"delete",label:"Deletar",icon:"🗑"},
  {id:"split",label:"Separar",icon:"✂"},
  {id:"volume",label:"Volume",icon:"🔊"},
@@ -762,7 +784,8 @@ $("#undoBtn").onclick=function(){if(!undoStack.length)return;redoStack.push(JSON
 $("#redoBtn").onclick=function(){if(!redoStack.length)return;undoStack.push(JSON.stringify(cur.clips));cur.clips=JSON.parse(redoStack.pop());selId=null;renderTimeline();updatePreview();syncUndo();syncBars();toast("Refeito")};
 function totalDur(){return Math.max(4,projDur(cur))}
 function clipColor(c){
-  if(c.track==="audio")return "#14532d";
+  if(c.track==="music")return "#14532d";
+  if(c.track==="audio")return c.speech?"#7c2d12":"#374151";
   if(c.type==="text")return "#9a3412";
   if(c.type==="caption")return "#155e75";
   if(c.type==="sticker")return "#854d0e";
@@ -778,11 +801,21 @@ function renderTimeline(){
     var clips=cur.clips.filter(function(c){return c.track===tr.id}).map(function(c){
       var fn=c.file||c.label;
       var extra=(c.speed!==1?c.speed.toFixed(2).replace(/0$/,"")+"x ":"")+(c.reverse?"reverso ":"");
-      return '<button class="clip'+(c.id===selId?" sel":"")+'" data-clip="'+c.id+'" style="left:'+(c.start*pxPerSec)+'px;width:'+Math.max(38,c.dur*pxPerSec-2)+'px;background:'+clipColor(c)+'">'
-        +'<span class="fn">▶ '+extra+esc(fn)+"</span>"
-        +"<small>"+esc(c.label)+(c.filter?" · "+FILTERS[c.filter].name:"")+(c.trans!=="Nenhuma"?" · "+c.trans:"")+"</small>"
+      var off=c.enabled===false;
+      var info=[];
+      if(off)info.push("◐ translúcido · fora da edição — toque e Ativar p/ usar");
+      else info.push(c.label);
+      if(c.filter)info.push(FILTERS[c.filter].name);
+      if(c.brighten)info.push("clareado");
+      if(c.trans&&c.trans!=="Nenhuma")info.push("⇄ "+c.trans);
+      if(tr.id==="audio"||tr.id==="music")info.push("vol "+c.volume+"%");
+      if(c.ducking)info.push("ducking nas falas");
+      if(c.royaltyFree)info.push("sem direitos autorais");
+      return '<button class="clip type-'+c.type+(c.id===selId?" sel":"")+(off?" disabled":"")+'" data-clip="'+c.id+'" title="'+esc(off?(c.reason||c.label)+" — translúcido na linha do tempo, fora da edição visível. Toque e use Ativar para usar.":c.label)+'" style="left:'+(c.start*pxPerSec)+'px;width:'+Math.max(38,c.dur*pxPerSec-2)+'px;background:'+clipColor(c)+'">'
+        +'<span class="fn">'+(off?"◐ ":"▶ ")+extra+esc(fn)+"</span>"
+        +"<small>"+esc(info.join(" · "))+"</small>"
         +(tr.id==="video"?'<span class="strip"></span>':"")
-        +(tr.id==="audio"?'<span class="wave"></span>':"")+"</button>";
+        +((tr.id==="audio"||tr.id==="music")?'<span class="wave"></span>':"")+"</button>";
     }).join("");
     var head=ti===0
       ?'<button class="thumb-box" id="thumbBox"><span class="pen">✎</span>Miniatura<small>'+esc(cur.name)+"</small></button>"
@@ -813,42 +846,56 @@ function renderTimeline(){
 }
 function positionPlayhead(){$("#playhead").style.left=(TL_HEAD+playhead*pxPerSec)+"px"}
 function getSel(){return cur?cur.clips.filter(function(c){return c.id===selId})[0]:null}
-function activeClip(track){return cur.clips.filter(function(c){return c.track===track&&playhead>=c.start&&playhead<c.start+c.dur})[0]}
+function activeClip(track){return cur.clips.filter(function(c){return c.track===track&&c.enabled!==false&&playhead>=c.start&&playhead<c.start+c.dur})[0]}
+function disabledVideoAt(t){return cur?cur.clips.filter(function(c){return c.track==="video"&&c.enabled===false&&t>=c.start&&t<c.start+c.dur})[0]:null}
+function visibleDur(){if(!cur)return 0;return cur.clips.filter(function(c){return c.track==="video"&&c.enabled!==false}).reduce(function(m,c){return m+c.dur},0)}
+function disabledCount(){return cur?cur.clips.filter(function(c){return c.track==="video"&&c.enabled===false}).length:0}
 function updatePreview(){
   if(!cur)return;
   var scene=$("#scene"),v=activeClip("video");
   var key=v?v.id:"none";
   if(v){
     if(v.type==="image"&&v.url){
-      if(lastClipShown!==key)scene.innerHTML='<img src="'+v.url+'" alt="" style="filter:'+FILTERS[v.filter].css+'">';
+      if(lastClipShown!==key)scene.innerHTML='<img src="'+v.url+'" alt="" style="filter:'+FILTERS[v.filter].css+(v.brighten?' brightness(1.28) contrast(1.05)':'')+'">';
     }else if(v.type==="video"&&v.url){
-      if(lastClipShown!==key)scene.innerHTML='<video src="'+v.url+'" muted loop playsinline style="filter:'+FILTERS[v.filter].css+'"></video>';
+      if(lastClipShown!==key)scene.innerHTML='<video src="'+v.url+'" loop playsinline style="filter:'+FILTERS[v.filter].css+(v.brighten?' brightness(1.28) contrast(1.05)':'')+'"></video>';
       var vid=scene.querySelector("video");
       if(vid){
-        vid.style.filter=FILTERS[v.filter].css;
+        vid.style.filter=FILTERS[v.filter].css+(v.brighten?" brightness(1.28) contrast(1.05)":"");
         vid.playbackRate=v.speed||1;
+        /* som original: fala audível; música/som do ambiente bem baixado p/ não dar direito autoral */
+        vid.muted=!soundOn;
+        try{vid.volume=Math.max(0,Math.min(1,(v.volume==null?80:v.volume)/100))}catch(e){}
         var want=(v.offset||0)+(playhead-v.start)*(v.speed||1);
         if(Math.abs(vid.currentTime-want)>0.45){try{vid.currentTime=want}catch(e){}}
-        if(playing&&vid.paused)vid.play().catch(function(){});
+        if(playing&&vid.paused)vid.play().catch(function(){vid.muted=true;vid.play().catch(function(){})});
         if(!playing&&!vid.paused)vid.pause();
       }
     }else{
       var sc=SCENES[v.scene||0];
-      scene.innerHTML='<div style="position:absolute;inset:0;background:'+sc.bg+';filter:'+FILTERS[v.filter].css+';display:grid;place-items:center;text-align:center;padding:14px"><div><div style="font-size:2.8rem">'+sc.icon+'</div><b>'+esc(v.label)+"</b></div></div>";
+      scene.innerHTML='<div style="position:absolute;inset:0;background:'+sc.bg+';filter:'+FILTERS[v.filter].css+(v.brighten?' brightness(1.28) contrast(1.05)':'')+';display:grid;place-items:center;text-align:center;padding:14px"><div><div style="font-size:2.8rem">'+sc.icon+'</div><b>'+esc(v.label)+"</b></div></div>";
     }
     if(lastClipShown!==key&&v.trans!=="Nenhuma"&&playing&&scene.animate){
       scene.animate(
         v.trans==="Fade"||v.trans==="Dissolver"?[{opacity:0},{opacity:1}]:
-        v.trans==="Deslizar"?[{transform:"translateX(60px)",opacity:0},{transform:"none",opacity:1}]:
-        v.trans==="Zoom"?[{transform:"scale(1.25)",opacity:0},{transform:"scale(1)",opacity:1}]:
-        [{transform:"rotate(4deg) scale(1.1)",opacity:0},{transform:"none",opacity:1}],
-        {duration:600,easing:"ease-out"});
+        v.trans==="Deslizar"?[{transform:"translateX(70px)",opacity:0},{transform:"none",opacity:1}]:
+        v.trans==="Deslizar p/ cima"?[{transform:"translateY(70px)",opacity:0},{transform:"none",opacity:1}]:
+        v.trans==="Zoom"?[{transform:"scale(1.28)",opacity:0},{transform:"scale(1)",opacity:1}]:
+        v.trans==="Zoom suave"?[{transform:"scale(1.12)",opacity:.35},{transform:"scale(1)",opacity:1}]:
+        v.trans==="Flash"?[{filter:"brightness(2.4)",opacity:.6},{filter:"brightness(1)",opacity:1}]:
+        v.trans==="Desfoque"?[{filter:"blur(14px)",opacity:.4},{filter:"blur(0)",opacity:1}]:
+        v.trans==="Girar"?[{transform:"rotate(4deg) scale(1.1)",opacity:0},{transform:"none",opacity:1}]:
+        [{opacity:1},{opacity:1}],
+        {duration:Math.round((v.transDur||0.5)*1000),easing:"ease-out"});
     }
   }else{
-    scene.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#888;padding:16px"><div><div style="font-size:2.4rem">🎬</div>Sem mídia neste ponto<br><small>Toque em Mídia para escolher da galeria</small></div></div>';
+    var dis=disabledVideoAt(playhead);
+    scene.innerHTML=dis
+      ?'<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ddd;padding:20px;background:repeating-linear-gradient(45deg,#141414 0 18px,#1b1b1b 18px 36px)"><div><div style="font-size:2.2rem">◐</div><b>'+esc(dis.reason||dis.label)+'</b><br><small style="color:#aaa">Trecho translúcido na linha do tempo — fora da edição visível.<br>Toque nele e em Ativar para usar.</small></div></div>'
+      :'<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#888;padding:16px"><div><div style="font-size:2.4rem">🎬</div>Sem mídia neste ponto<br><small>Toque em Mídia para escolher da galeria</small></div></div>';
   }
   lastClipShown=key;
-  var layers=cur.clips.filter(function(c){return c.track==="layer"&&playhead>=c.start&&playhead<c.start+c.dur});
+  var layers=cur.clips.filter(function(c){return c.track==="layer"&&c.enabled!==false&&playhead>=c.start&&playhead<c.start+c.dur});
   var txt=layers.filter(function(c){return c.type==="text"})[0];
   var cap=layers.filter(function(c){return c.type==="caption"})[0];
   var stk=layers.filter(function(c){return c.type==="sticker"})[0];
@@ -857,6 +904,7 @@ function updatePreview(){
   oc.textContent=cap?cap.text:"";
   oc.style.display=cap?"block":"none";
   $("#ovSticker").textContent=stk?stk.sticker:"";
+  if(typeof updateDuckBadge==="function")updateDuckBadge();
   positionPlayhead();
 }
 function updateTransport(){
@@ -877,20 +925,115 @@ function beep(freq,dur,vol){
     o.stop(audioCtx.currentTime+dur);
   }catch(e){}
 }
-function stopPlay(){playing=false;if(rafId)cancelAnimationFrame(rafId);rafId=null;updateTransport();if(cur)updatePreview()}
+/* Música de treino gerada na hora pelo próprio K-EDITOR: sem direitos autorais.
+   Ducking automático: abaixa sempre que há fala do treinador ou dos alunos. */
+var musicTimer=null,musicStep=0,nextNoteAt=0,musicMaster=null,noiseBuf=null,lastDuckTarget=-1;
+function ensureAudioCtx(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  if(!musicMaster){
+    musicMaster=audioCtx.createGain();musicMaster.gain.value=0;
+    var comp=audioCtx.createDynamicsCompressor();
+    musicMaster.connect(comp);comp.connect(audioCtx.destination);
+    noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate*0.3,audioCtx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  return audioCtx;
+}
+function speechActive(){
+  if(!cur)return false;
+  var a=activeClip("audio"),v=activeClip("video");
+  return !!((a&&a.speech)||(v&&v.speech));
+}
+function duckTarget(){
+  if(!cur||!soundOn)return 0;
+  var m=activeClip("music");
+  if(!m)return 0;
+  var vol=(m.volume==null?35:m.volume)/100;
+  if(duckingOn&&m.ducking!==false&&speechActive())vol=Math.min(vol,0.14)*0.55;
+  return vol*0.34;
+}
+function updateDuckBadge(){
+  var b=$("#duckBadge");if(!b)return;
+  var m=cur&&playing?activeClip("music"):null;
+  if(!m){b.style.display="none";return}
+  b.textContent=(duckingOn&&speechActive())
+    ?"♪ Sem direitos · abaixou p/ fala"
+    :"♪ Música treino sem direitos";
+  b.style.display="block";
+}
+function updateDucking(){
+  var t=duckTarget();
+  if(musicMaster&&audioCtx&&Math.abs(t-lastDuckTarget)>0.004){
+    lastDuckTarget=t;
+    musicMaster.gain.setTargetAtTime(t,audioCtx.currentTime,0.12);
+  }
+  updateDuckBadge();
+}
+function musicNote(type,freq,t,dur,vol,slideTo){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(musicMaster);o.start(t);o.stop(t+dur+0.05);
+}
+function scheduleMusicStep(step,t){
+  if(duckTarget()<=0.001)return;
+  var roots=[55,43.65,65.41,49],root=roots[Math.floor(step/16)%4];
+  if(step%4===0)musicNote("sine",150,t,0.18,0.85,45);
+  if(step%2===0)musicNote("triangle",root*2,t,0.16,0.20);
+  if(step%8===6)musicNote("triangle",root*3,t,0.14,0.13);
+  if(step%4===2){
+    var src=audioCtx.createBufferSource();src.buffer=noiseBuf;
+    var hp=audioCtx.createBiquadFilter();hp.type="highpass";hp.frequency.value=6500;
+    var g=audioCtx.createGain();
+    g.gain.setValueAtTime(0.10,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+    src.connect(hp);hp.connect(g);g.connect(musicMaster);src.start(t);src.stop(t+0.07);
+  }
+  if(step%16===0){
+    [4,4*1.189,4*1.498].forEach(function(mult){
+      musicNote("triangle",root*mult,t,1.8,0.035);
+    });
+  }
+}
+function startMusic(){
+  if(!soundOn||musicTimer)return;
+  try{ensureAudioCtx()}catch(e){return}
+  musicStep=0;lastDuckTarget=-1;nextNoteAt=audioCtx.currentTime+0.06;
+  var tick=function(){
+    while(nextNoteAt<audioCtx.currentTime+0.22){
+      scheduleMusicStep(musicStep,nextNoteAt);
+      nextNoteAt+=60/128/2;musicStep++;
+    }
+    updateDucking();
+  };
+  tick();musicTimer=setInterval(tick,80);
+}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  lastDuckTarget=-1;
+  if(musicMaster&&audioCtx)musicMaster.gain.setTargetAtTime(0,audioCtx.currentTime,0.08);
+  updateDuckBadge();
+}
+function stopPlay(){playing=false;if(rafId)cancelAnimationFrame(rafId);rafId=null;stopMusic();updateTransport();if(cur)updatePreview()}
 $("#playBtn").onclick=function(){
   if(playing){stopPlay();return}
   if(playhead>=totalDur()-0.05)playhead=0;
-  playing=true;updateTransport();updatePreview();
-  var au=activeClip("audio");
-  if(au)beep(440,0.5,au.volume);
+  var dis0=disabledVideoAt(playhead);
+  if(dis0)playhead=Math.min(totalDur(),dis0.start+dis0.dur+0.01);
+  playing=true;updateTransport();updatePreview();startMusic();
   lastTs=performance.now();
   var step=function(ts){
     if(!playing)return;
     var dt=(ts-lastTs)/1000;lastTs=ts;
     playhead+=dt;
-    if(playhead>=totalDur()){playhead=totalDur();updatePreview();updateTransport();stopPlay();toast("Fim do vídeo");return}
-    updatePreview();updateTransport();
+    var dis=disabledVideoAt(playhead);
+    if(dis)playhead=Math.min(totalDur(),dis.start+dis.dur+0.01); /* pula o trecho translúcido */
+    if(playhead>=totalDur()){playhead=totalDur();updatePreview();updateTransport();stopPlay();toast("Fim da edição visível");return}
+    updatePreview();updateTransport();updateDucking();
     var sc=$("#tlScroll"),x=TL_HEAD+playhead*pxPerSec;
     if(x>sc.scrollLeft+sc.clientWidth-80)sc.scrollLeft=x-TL_HEAD-40;
     rafId=requestAnimationFrame(step);
@@ -1009,15 +1152,18 @@ function toolAction(id){
   }
   if(id==="audio"||id==="music"){
     openSheet("<h3>"+(id==="music"?"Combinação de Música":"Áudio")+"</h3><p>"
-     +(id==="music"?"A música acompanha o vídeo e abaixa quando você fala (ducking).":"Trilha de fundo, efeito sonoro ou arquivo de áudio do aparelho.")+"</p>"
-     +'<div class="chips"><button class="chip" data-trilha="Trilha do treino">♪ Trilha do treino</button>'
-     +'<button class="chip" data-trilha="Batida eletrônica">♪ Batida eletrônica</button>'
-     +'<button class="chip" data-trilha="Piano suave">♪ Piano suave</button>'
-     +'<button class="chip" data-trilha="Efeito: apito">🔔 Efeito: apito</button></div>'
-     +'<div class="row"><button class="btn" id="pickAudio">📁 Áudio do aparelho</button>'
+     +"Só sons e músicas <b>sem direitos autorais</b>, gerados pelo próprio K-EDITOR. A música de treino fica por baixo e <b>abaixa sozinha (ducking)</b> sempre que você ou os alunos falam; o som/música do ambiente fica bem baixado para não dar direito autoral.</p>"
+     +'<div class="chips"><button class="chip" data-trilha="Música de treino sem direitos autorais">♪ Treino energia · sem direitos</button>'
+     +'<button class="chip" data-trilha="Música de motivação sem direitos autorais">♪ Motivação · sem direitos</button>'
+     +'<button class="chip" data-trilha="Música de aula sem direitos autorais">♪ Aula / foco · sem direitos</button>'
+     +'<button class="chip" data-efeito="Efeito: apito sem direitos autorais">🔔 Efeito: apito · sem direitos</button></div>'
+     +'<div class="row"><button class="btn" id="pickAudio">📁 Áudio do aparelho (conferir direitos)</button>'
      +'<button class="btn sec" id="voiceRec">🎙 Gravar voz</button></div>');
     document.querySelectorAll("[data-trilha]").forEach(function(b){b.onclick=function(){
-      addClip(clip("audio","audio",b.dataset.trilha,endOf("audio"),8,{}));beep(523,0.4);
+      addClip(clip("music","audio",b.dataset.trilha,endOf("music"),Math.max(8,visibleDur()||8),{volume:35,ducking:true,royaltyFree:true}));beep(523,0.4);
+    }});
+    document.querySelectorAll("[data-efeito]").forEach(function(b){b.onclick=function(){
+      addClip(clip("audio","audio",b.dataset.efeito,Math.floor(playhead),2,{volume:50,royaltyFree:true}));beep(880,0.35);
     }});
     $("#pickAudio").onclick=function(){$("#audioPick").click()};
     $("#voiceRec").onclick=recordVoice;
@@ -1047,14 +1193,14 @@ function toolAction(id){
         var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";
         speechSynthesis.cancel();speechSynthesis.speak(u);
       }catch(e){}
-      addClip(clip("audio","audio","Voz: "+t,endOf("audio"),Math.max(3,Math.round(t.length/12)),{}));
+      addClip(clip("audio","audio","Voz: "+t,endOf("audio"),Math.max(3,Math.round(t.length/12)),{speech:true,volume:90}));
     };
   }
 }
 function recordVoice(){
   if(!navigator.mediaDevices||!window.MediaRecorder){
     toast("Gravando… fale agora");beep(660,0.3);
-    setTimeout(function(){addClip(clip("audio","audio","Narração de voz",endOf("audio"),5,{}))},900);
+    setTimeout(function(){addClip(clip("audio","audio","Narração de voz",endOf("audio"),5,{speech:true,volume:90}))},900);
     return;
   }
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -1065,7 +1211,7 @@ function recordVoice(){
       stream.getTracks().forEach(function(t){t.stop()});
       var dur=Math.max(2,Math.round((Date.now()-t0)/1000));
       addClip(clip("audio","audio","Narração de voz",endOf("audio"),dur,
-        {url:URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}))}));
+        {speech:true,volume:90,url:URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}))}));
     };
     rec.start();
     openSheet("<h3>Gravando voz…</h3><p>Fale a narração e toque em parar.</p>"
@@ -1078,6 +1224,12 @@ function needSel(){var c=getSel()||activeClip("video");if(!c)toast("Toque num cl
 function clipAction(id){
   var c=needSel();if(!c)return;
   selId=c.id;
+  if(id==="toggle"){
+    snapshot();c.enabled=c.enabled===false?true:false;
+    renderTimeline();updatePreview();syncBars();
+    toast(c.enabled?"Parte ativada — entrou na edição visível":"Parte translúcida — fora da edição, continua na linha do tempo p/ usar depois");
+    return;
+  }
   if(id==="delete"){
     snapshot();cur.clips=cur.clips.filter(function(x){return x.id!==c.id});selId=null;
     renderTimeline();updatePreview();syncBars();toast("Clipe deletado");return;
@@ -1120,13 +1272,26 @@ function clipAction(id){
     return;
   }
   if(id==="volume"){
-    openSheet("<h3>Volume — "+esc(c.label)+"</h3><p>Volume deste clipe: <b id='volLab'>"+c.volume+"%</b></p>"
+    var isMusic=c.track==="music";
+    openSheet("<h3>Volume — "+esc(c.label)+"</h3><p>"
+     +(isMusic?"Música de treino <b>sem direitos autorais</b>. Com o ducking ligado, ela abaixa sozinha sempre que você ou os alunos falam, para não atrapalhar as falas."
+       :c.speech?"Fala do treinador/alunos: fica audível, com a música do ambiente baixada para não dar direito autoral."
+       :"Som/música do ambiente: mantenha bem baixado para não dar direito autoral nem atrapalhar as falas.")
+     +" Volume máximo deste clipe: <b id='volLab'>"+c.volume+"%</b></p>"
      +'<input type="range" id="volRange" min="0" max="100" value="'+c.volume+'">'
+     +'<div class="chips" style="margin-top:14px"><button class="chip'+(c.ducking?" on":"")+'" id="volDuck">♪ Ducking nas falas: '+(c.ducking?"ligado":"desligado")+"</button></div>"
      +'<div class="row"><button class="btn" id="volOk">Aplicar</button></div>');
+    var pendingDuck=!!c.ducking;
     $("#volRange").oninput=function(){$("#volLab").textContent=this.value+"%"};
+    $("#volDuck").onclick=function(){
+      pendingDuck=!pendingDuck;
+      this.classList.toggle("on",pendingDuck);
+      this.textContent="♪ Ducking nas falas: "+(pendingDuck?"ligado":"desligado");
+    };
     $("#volOk").onclick=function(){
-      snapshot();c.volume=+$("#volRange").value;closeSheet();beep(440,0.4,c.volume);
-      toast("Volume "+c.volume+"%");
+      snapshot();c.volume=+$("#volRange").value;c.ducking=pendingDuck;
+      renderTimeline();closeSheet();beep(440,0.4,c.volume);
+      toast("Volume "+c.volume+"%"+(pendingDuck?" · ducking nas falas ligado":""));
     };
     return;
   }
@@ -1163,13 +1328,21 @@ function clipAction(id){
     return;
   }
   if(id==="transition"){
-    openSheet("<h3>Transição de entrada — "+esc(c.label)+"</h3><p>Aparece ao reproduzir, quando este clipe entra.</p>"
+    openSheet("<h3>Transição profissional de entrada — "+esc(c.label)+"</h3><p>Aparece ao reproduzir, quando este clipe entra. Nos modelos automáticos cada parte já vem com a transição certa.</p>"
      +'<div class="chips">'+TRANSITIONS.map(function(t){
-       return '<button class="chip'+(c.trans===t?" on":"")+'" data-trans="'+t+'">'+t+"</button>"}).join("")+"</div>");
+       return '<button class="chip'+(c.trans===t?" on":"")+'" data-trans="'+t+'">'+t+"</button>"}).join("")+"</div>"
+     +'<p style="margin-top:16px">Duração da transição:</p><div class="chips">'
+     +[0.3,0.5,0.8,1.2].map(function(d){
+       return '<button class="chip'+((c.transDur||0.5)===d?" on":"")+'" data-tdur="'+d+'">'+String(d).replace(".",",")+"s</button>"}).join("")+"</div>");
     document.querySelectorAll("[data-trans]").forEach(function(b){b.onclick=function(){
       snapshot();c.trans=b.dataset.trans;renderTimeline();
       document.querySelectorAll("[data-trans]").forEach(function(x){x.classList.toggle("on",x===b)});
       toast("Transição: "+c.trans+" — aperte ▶ para ver");
+    }});
+    document.querySelectorAll("[data-tdur]").forEach(function(b){b.onclick=function(){
+      snapshot();c.transDur=+b.dataset.tdur;renderTimeline();
+      document.querySelectorAll("[data-tdur]").forEach(function(x){x.classList.toggle("on",x===b)});
+      toast("Transição de "+String(c.transDur).replace(".",",")+"s");
     }});
     return;
   }
@@ -1210,7 +1383,7 @@ $("#filePick").onchange=function(){
 $("#audioPick").onchange=function(){
   var f=this.files[0];this.value="";
   if(!f||!cur)return;
-  addClip(clip("audio","audio",f.name,endOf("audio"),8,{url:URL.createObjectURL(f)}));
+  addClip(clip("music","audio",f.name+" (conferir direitos autorais)",endOf("music"),8,{volume:30,ducking:true,url:URL.createObjectURL(f)}));
 };
 /* ---------- EXPORTAR / CONFIGURAÇÕES / GIRAR ---------- */
 function download(blob,name){
@@ -1243,8 +1416,10 @@ function exportPNG(){
 }
 function exportSheet(){
   if(!cur){toast("Abra um projeto para exportar");return}
-  openSheet("<h3>Exportar — "+esc(cur.name)+"</h3><p>"+cur.ratio+" · duração da edição "+fmtDur(totalDur())
-   +" · "+cur.clips.length+" itens na linha do tempo. Depois de exportar, o Ômega mostra o resultado.</p>"
+  openSheet("<h3>Exportar — "+esc(cur.name)+"</h3><p>"+cur.ratio+" · edição visível "+fmtDur(visibleDur())
+   +" · "+disabledCount()+" trecho(s) translúcido(s) fora da edição (continuam na linha do tempo p/ reativar)"
+   +" · música de treino sem direitos autorais, com ducking nas falas e som do ambiente baixado."
+   +" Depois de exportar, o Ômega mostra o resultado.</p>"
    +'<div class="chips"><button class="chip" data-res="1080p">1080p</button><button class="chip on" data-res="720p">720p</button><button class="chip" data-res="480p">480p</button></div>'
    +'<div class="row"><button class="btn" id="expPng">⬇ Baixar miniatura (PNG)</button>'
    +'<button class="btn sec" id="expJson">⬇ Baixar projeto</button></div>'
@@ -1255,9 +1430,16 @@ function exportSheet(){
   }});
   $("#expPng").onclick=exportPNG;
   $("#expJson").onclick=function(){
-    var data={app:"K-EDITOR",projeto:cur.name,proporcao:cur.ratio,duracaoEdicao:totalDur(),
+    var data={app:"K-EDITOR",projeto:cur.name,proporcao:cur.ratio,
+      duracaoEdicaoVisivel:visibleDur(),duracaoLinhaDoTempo:totalDur(),
+      trechosTranslucidosForaDaEdicao:disabledCount(),
+      audioProfissional:{musicaDeTreinoSemDireitosAutorais:true,duckingNasFalas:duckingOn,
+        somDoAmbienteBaixadoParaEvitarDireitoAutoral:true},
       itens:cur.clips.map(function(c){return{trilha:c.track,tipo:c.type,nome:c.label,inicio:c.start,duracao:c.dur,
-        filtro:FILTERS[c.filter].name,transicao:c.trans,velocidade:c.speed,volume:c.volume,reverso:!!c.reverse,curva:c.curve}})};
+        visivel:c.enabled!==false,motivoForaDaEdicao:c.enabled===false?(c.reason||c.label):null,
+        fala:!!c.speech,duckingNasFalas:!!c.ducking,semDireitosAutorais:!!c.royaltyFree,clareado:!!c.brighten,
+        filtro:FILTERS[c.filter].name,transicao:c.trans,duracaoTransicao:c.transDur||0.5,
+        velocidade:c.speed,volume:c.volume,reverso:!!c.reverse,curva:c.curve}})};
     download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),cur.name.replace(/\s+/g,"-")+".keditor.json");
     toast("Projeto baixado");
   };
@@ -1289,12 +1471,19 @@ function settingsSheet(){
   openSheet("<h3>Configurações"+(cur?" do projeto":"")+"</h3><p>K-EDITOR — imagem e vídeo, no fluxo Forja → K-EDITOR → Ômega. A tela gira sozinha quando você vira o celular.</p>"
    +(cur?'<div class="chips">'+RATIOS.map(function(r){
       return '<button class="chip'+(cur.ratio===r.r?" on":"")+'" data-setratio="'+r.r+'">'+r.r+"</button>"}).join("")+"</div>":"")
+   +'<div class="row"><button class="btn sec" id="cfgDuck">♪ Ducking nas falas: '+(duckingOn?"ligado":"desligado")+'</button></div>'
    +'<div class="row"><button class="btn sec" id="cfgRotate">⟳ Girar tela</button>'
    +'<button class="btn sec" id="cfgSetores">☰ Setores KORVIL</button></div>');
   document.querySelectorAll("[data-setratio]").forEach(function(b){b.onclick=function(){
     cur.ratio=b.dataset.setratio;$("#ratioLab").textContent=cur.ratio;
     closeSheet();sizePreview();toast("Proporção "+cur.ratio);
   }});
+  $("#cfgDuck").onclick=function(){
+    duckingOn=!duckingOn;
+    this.textContent="♪ Ducking nas falas: "+(duckingOn?"ligado":"desligado");
+    if(typeof updateDucking==="function")updateDucking();
+    toast(duckingOn?"Ducking ligado: a música abaixa nas falas":"Ducking desligado");
+  };
   $("#cfgRotate").onclick=function(){closeSheet();rotateScreen()};
   $("#cfgSetores").onclick=function(){closeSheet();$("#drawer").classList.add("open")};
 }
@@ -1325,9 +1514,9 @@ function renderSectors(){
       +'<button class="rec" data-rec="'+s.id+'"><span class="recdot"></span>'+s.recLabel+"</button>"
       +'<button data-autoedit="'+s.id+'">✦ Editar com o K-EDITOR (automático)</button>'
       +(s.id==="ktp"
-        ?'<button data-tpl="aula">🎓 Modelo: Aula / ensino de exercícios</button>'
-         +'<button data-tpl="motivacao">🔥 Modelo: Motivação de treino</button>'
-         +'<button data-tpl="personalizado">🏋 Modelo: Treinamento Personalizado</button>'
+        ?'<button data-tpl="aula">🎓 Modelo profissional: Aula / ensino de exercícios</button>'
+         +'<button data-tpl="motivacao">🔥 Modelo profissional: Motivação de treino</button>'
+         +'<button data-tpl="personalizado">🏋 Modelo profissional: Treinamento Personalizado (séries completas)</button>'
         :"")
       +'<a href="'+s.app+'" target="_blank" rel="noopener">↗ Abrir o app do '+s.name+"</a></div>";
   }).join("");
@@ -1508,38 +1697,37 @@ $("#autoEditBtn").onclick=function(){
 /* ---------- MODELOS PRONTOS DE TREINO (K-TP) ---------- */
 var autoTemplate="personalizado";
 var AUTO_TEMPLATES={
- aula:{name:"Aula / ensino de exercícios",icon:"🎓",sub:"passo a passo e correção",
+ aula:{name:"Aula / ensino de exercícios",icon:"🎓",sub:"melhores partes · passo a passo · transições suaves",
   projName:"Aula K-TP ",filter:0,
-  steps:["Analisando o vídeo da aula","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Separando explicação, demonstração e correção","Montando o passo a passo do exercício","Legendas de ensino, séries e repetições","Montando a linha do tempo"],
+  steps:["Analisando o vídeo da aula","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Escolhendo as melhores partes da aula","Separando partes escuras/feias (translúcidas na linha do tempo)","Baixando a música do ambiente (evitar direito autoral)","Adicionando música de treino sem direitos autorais","Ducking: a música abaixa nas falas do treinador e dos alunos","Transições profissionais e legendas de ensino","Montando a linha do tempo"],
   parts:[
-   {lab:"Abertura — tema da aula",frac:.08,speed:1,text:"AULA K-TP",cap:"Hoje você aprende o exercício certo."},
-   {lab:"Treinador explicando passo a passo",frac:.18,speed:1,text:"",cap:"Passo 1: posição inicial, postura firme."},
-   {lab:"Demonstração do aluno",frac:.20,speed:1,text:"",cap:"Passo 2: executa devagar, controlando."},
-   {lab:"Erro comum — treinador corrigindo",frac:.16,speed:1,text:"",cap:"Erro comum: não deixa o joelho cair para dentro."},
-   {lab:"Repetição guiada em câmera lenta",frac:.16,speed:.5,text:"",cap:"Passo 3: respira e repete no ritmo."},
-   {lab:"Resumo — séries e repetições",frac:.12,speed:1,text:"3x12 · DESCANSO 60s",cap:"3 séries de 12, descanso de 60 segundos."},
-   {lab:"Encerramento — treinador K-TP",frac:.10,speed:1,text:"K-TP · AULA",cap:"Salva esse vídeo e pratica com segurança."}]},
- motivacao:{name:"Motivação de treino",icon:"🔥",sub:"frases de impacto e superação",
+   {lab:"Abertura — tema da aula (fala)",frac:.08,speed:1,speech:true,musicVol:12,trans:"Zoom",transDur:.6,text:"AULA K-TP",cap:"Hoje você aprende o exercício certo."},
+   {lab:"Treinador explicando passo a passo (fala)",frac:.18,speed:1,speech:true,musicVol:10,trans:"Dissolver",transDur:.7,text:"",cap:"Passo 1: posição inicial, postura firme.",gapAfter:{frac:.025,reason:"Pausa / parte fraca — fora da edição"}},
+   {lab:"Demonstração do aluno — melhor parte",frac:.20,speed:1,speech:false,musicVol:28,trans:"Deslizar",transDur:.5,text:"",cap:"Passo 2: executa devagar, controlando."},
+   {lab:"Erro comum — treinador corrigindo (fala)",frac:.16,speed:1,speech:true,musicVol:10,trans:"Desfoque",transDur:.5,text:"",cap:"Erro comum: não deixa o joelho cair para dentro.",gapAfter:{frac:.025,reason:"Parte escura / enquadramento ruim — fora da edição"}},
+   {lab:"Repetição guiada em câmera lenta — melhor parte",frac:.16,speed:.5,speech:false,musicVol:28,trans:"Zoom suave",transDur:.8,text:"",cap:"Passo 3: respira e repete no ritmo."},
+   {lab:"Resumo — séries e repetições (fala)",frac:.12,speed:1,speech:true,musicVol:12,trans:"Dissolver",transDur:.7,text:"3x12 · DESCANSO 60s",cap:"3 séries de 12, descanso de 60 segundos."},
+   {lab:"Encerramento — treinador K-TP (fala)",frac:.10,speed:1,speech:true,musicVol:12,trans:"Fade",transDur:.8,text:"K-TP · AULA",cap:"Salva esse vídeo e pratica com segurança."}]},
+ motivacao:{name:"Motivação de treino",icon:"🔥",sub:"melhores partes · cortes rápidos · transições de impacto",
   projName:"Motivação K-TP ",filter:7,
-  steps:["Analisando o vídeo do treino","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Separando os momentos de maior esforço","Cortando rápido, no ritmo da motivação","Frases de impacto, trilha e transições","Montando a linha do tempo"],
+  steps:["Analisando o vídeo do treino","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Escolhendo só as melhores partes (esforço e superação)","Separando partes escuras/feias (translúcidas na linha do tempo)","Baixando a música do ambiente (evitar direito autoral)","Adicionando música de treino sem direitos autorais","Ducking: a música abaixa nas falas do treinador e dos alunos","Transições profissionais de impacto e frases","Montando a linha do tempo"],
   parts:[
-   {lab:"Abertura — frase de impacto",frac:.10,speed:1,text:"SEM DESCULPAS!",cap:"Você não precisa de motivação, precisa de decisão."},
-   {lab:"Treinador falando — motivação",frac:.16,speed:1,text:"",cap:"Ninguém vai fazer por você. Bora!"},
-   {lab:"Aluno no esforço máximo",frac:.22,speed:1,text:"",cap:"É aqui que o resultado nasce."},
-   {lab:"Superação em câmera lenta",frac:.18,speed:.5,text:"MAIS UMA!",cap:"Quando pensar em parar, faz mais uma."},
-   {lab:"Aluno vencendo a série",frac:.18,speed:1,text:"",cap:"Isso! Você é mais forte do que ontem."},
-   {lab:"Encerramento — chamada",frac:.16,speed:1,text:"TREINA COM O K-TP",cap:"Comenta EU QUERO e vem treinar comigo."}]},
- personalizado:{name:"Treinamento Personalizado",icon:"🏋",sub:"padrão dos vídeos do TikTok do K-TP",
+   {lab:"Abertura — frase de impacto (fala)",frac:.10,speed:1,speech:true,musicVol:14,trans:"Zoom",transDur:.4,text:"SEM DESCULPAS!",cap:"Você não precisa de motivação, precisa de decisão."},
+   {lab:"Treinador falando — motivação (fala)",frac:.16,speed:1,speech:true,musicVol:12,trans:"Flash",transDur:.3,text:"",cap:"Ninguém vai fazer por você. Bora!",gapAfter:{frac:.03,reason:"Parte fraca / sem ação — fora da edição"}},
+   {lab:"Aluno no esforço máximo — melhor parte",frac:.22,speed:1,speech:false,musicVol:45,trans:"Deslizar",transDur:.35,text:"",cap:"É aqui que o resultado nasce."},
+   {lab:"Superação em câmera lenta — melhor parte",frac:.18,speed:.5,speech:false,musicVol:42,trans:"Zoom suave",transDur:.8,text:"MAIS UMA!",cap:"Quando pensar em parar, faz mais uma.",gapAfter:{frac:.03,reason:"Parte escura / câmera tremida — fora da edição"}},
+   {lab:"Aluno vencendo a série — melhor parte",frac:.18,speed:1,speech:false,musicVol:45,trans:"Flash",transDur:.3,text:"",cap:"Isso! Você é mais forte do que ontem."},
+   {lab:"Encerramento — chamada (fala)",frac:.16,speed:1,speech:true,musicVol:14,trans:"Zoom",transDur:.5,text:"TREINA COM O K-TP",cap:"Comenta EU QUERO e vem treinar comigo."}]},
+ personalizado:{name:"Treinamento Personalizado",icon:"🏋",sub:"cada série do começo ao fim · padrão TikTok K-TP",
   projName:"Treino K-TP ",filter:1,
-  steps:["Analisando o vídeo do treino","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Separando os exercícios e as partes falando","Cortando no padrão dos seus vídeos","Legendas, texto, trilha e transições","Montando a linha do tempo"],
+  steps:["Analisando o vídeo do treino","Reconhecendo você, o treinador K-TP","Reconhecendo cada aluno","Mantendo cada série do começo ao final de cada exercício","Separando descanso e partes escuras/feias (translúcidas na linha do tempo)","Baixando a música do ambiente (evitar direito autoral)","Adicionando música de treino sem direitos autorais","Ducking: a música abaixa nas falas do treinador e dos alunos","Transições profissionais, legendas e texto","Montando a linha do tempo"],
   parts:[
-   {lab:"Abertura — treinador K-TP",frac:.08,speed:1,text:"TREINO K-TP",cap:"Bora começar o treino de hoje!"},
-   {lab:"Treinador explicando o exercício",frac:.14,speed:1,text:"",cap:"Olha a postura: costas retas, respira."},
-   {lab:"Aluno 1 — exercício",frac:.22,speed:1,text:"",cap:"Isso! Controla a descida."},
-   {lab:"Aluno 2 — exercício",frac:.20,speed:1,text:"",cap:"Mais uma repetição, você consegue!"},
-   {lab:"Treinador corrigindo",frac:.12,speed:1,text:"",cap:"Ajusta o cotovelo, agora sim."},
-   {lab:"Exercício em câmera lenta",frac:.14,speed:.5,text:"",cap:"Detalhe do movimento."},
-   {lab:"Encerramento — treinador K-TP",frac:.10,speed:1,text:"K-TP · TREINAMENTO",cap:"Treino feito! Até o próximo."}]}
+   {lab:"Abertura — treinador K-TP falando",frac:.06,speed:1,speech:true,musicVol:12,trans:"Zoom",transDur:.6,text:"TREINO K-TP",cap:"Bora começar o treino de hoje!"},
+   {lab:"Treinador explicando o exercício (fala)",frac:.10,speed:1,speech:true,musicVol:10,trans:"Dissolver",transDur:.7,text:"",cap:"Olha a postura: costas retas, respira."},
+   {lab:"Série 1 completa — começo ao fim do exercício",frac:.24,speed:1,speech:false,musicVol:34,trans:"Deslizar",transDur:.5,text:"SÉRIE 1",cap:"Série 1 inteira: controla a descida.",gapAfter:{frac:.035,reason:"Descanso entre séries — fora da edição"}},
+   {lab:"Série 2 completa — começo ao fim do exercício",frac:.24,speed:1,speech:false,musicVol:34,trans:"Zoom suave",transDur:.7,text:"SÉRIE 2",cap:"Série 2 inteira: mais uma repetição, você consegue!",gapAfter:{frac:.035,reason:"Descanso / parte escura — fora da edição"}},
+   {lab:"Série 3 completa — começo ao fim do exercício",frac:.24,speed:1,speech:false,musicVol:36,trans:"Deslizar p/ cima",transDur:.5,text:"SÉRIE 3",cap:"Série 3 inteira: ajusta o cotovelo, agora sim."},
+   {lab:"Encerramento — treinador K-TP falando",frac:.12,speed:1,speech:true,musicVol:12,trans:"Dissolver",transDur:.8,text:"K-TP · TREINAMENTO",cap:"Treino feito! Até o próximo."}]}
 };
 function renderTplRow(){
   var row=$("#tplRow");if(!row)return;
@@ -1554,22 +1742,101 @@ function renderTplRow(){
   }});
 }
 /* ---------- EDITAR COM O K-EDITOR (automático, padrão do treino) ---------- */
+/* Análise real de brilho do vídeo gravado/escolhido: trecho muito escuro
+   sai da edição visível e fica translúcido na mesma linha do tempo. */
+function analyzeBrightness(rec){
+  return new Promise(function(resolve){
+    if(!rec||!rec.url||!rec.dur||rec.dur<4){resolve(null);return}
+    var v=document.createElement("video");
+    v.muted=true;v.playsInline=true;v.preload="auto";v.src=rec.url;
+    var N=28,bins=[],i=0,done=false;
+    var cv=document.createElement("canvas");cv.width=48;cv.height=27;
+    var g=cv.getContext("2d",{willReadFrequently:true});
+    function finish(){
+      if(done)return;done=true;
+      try{v.pause();v.removeAttribute("src");v.load()}catch(e){}
+      resolve(bins.length>=8?bins:null);
+    }
+    setTimeout(finish,9000);
+    function next(){
+      if(done)return;
+      if(i>=N){finish();return}
+      var idx=i,t=(idx+0.5)/N*rec.dur,settled=false;
+      function sample(){
+        if(settled||done)return;settled=true;
+        try{
+          g.drawImage(v,0,0,48,27);
+          var d=g.getImageData(0,0,48,27).data,sum=0,n=0;
+          for(var px=0;px<d.length;px+=16){sum+=0.2126*d[px]+0.7152*d[px+1]+0.0722*d[px+2];n++}
+          bins.push({t0:idx/N*rec.dur,t1:(idx+1)/N*rec.dur,lum:sum/Math.max(1,n)});
+        }catch(e){}
+        i++;next();
+      }
+      v.onseeked=sample;
+      try{v.currentTime=Math.min(rec.dur-0.05,t)}catch(e){sample();return}
+      setTimeout(sample,650);
+    }
+    v.onloadedmetadata=function(){next()};
+    v.onerror=function(){resolve(null)};
+  });
+}
 function autoEdit(rec){
   closeCamera();
   var tpl=AUTO_TEMPLATES[autoTemplate]||AUTO_TEMPLATES.personalizado;
   var steps=tpl.steps;
-  openSheet("<h3>✦ Editando com o K-EDITOR</h3><p>Modelo <b>"+tpl.icon+" "+tpl.name+"</b> — "+tpl.sub+". Nesta página o reconhecimento é uma demonstração local — a edição fica pronta e editável na linha do tempo.</p>"
+  var analysis=analyzeBrightness(rec);
+  openSheet("<h3>✦ Editando com o K-EDITOR</h3><p>Modelo profissional <b>"+tpl.icon+" "+tpl.name+"</b> — "+tpl.sub
+   +". Música só sem direitos autorais, som do ambiente baixado, ducking nas falas e trechos escuros/feios translúcidos na linha do tempo. Nesta página o reconhecimento é uma demonstração local — a edição fica pronta e editável.</p>"
    +steps.map(function(s,i){return '<div class="step" id="astep-'+i+'"><span class="st">'+(i+1)+"</span>"+s+"</div>"}).join(""));
   var i=0;
   function next(){
     if(i>0){var prev=$("#astep-"+(i-1));if(prev){prev.classList.remove("doing");prev.classList.add("done");prev.querySelector(".st").textContent="✓"}}
-    if(i>=steps.length){setTimeout(function(){finishAutoEdit(rec)},350);return}
+    if(i>=steps.length){
+      analysis.then(function(bins){finishAutoEdit(rec,bins)});
+      return;
+    }
     var el=$("#astep-"+i);if(el)el.classList.add("doing");
-    i++;setTimeout(next,520);
+    i++;setTimeout(next,430);
   }
   next();
 }
-function finishAutoEdit(rec){
+function splitByBrightness(srcStart,srcDur,bins,threshold){
+  if(!bins||!bins.length)return [{srcStart:srcStart,srcDur:srcDur,enabled:true,brighten:false,lum:99}];
+  var segs=[];
+  bins.forEach(function(b){
+    var s0=Math.max(srcStart,b.t0),e0=Math.min(srcStart+srcDur,b.t1);
+    if(e0-s0<0.25)return;
+    var dark=b.lum<threshold;
+    segs.push({srcStart:s0,srcDur:e0-s0,enabled:!dark,brighten:!dark&&b.lum<58,lum:b.lum});
+  });
+  if(!segs.length)return [{srcStart:srcStart,srcDur:srcDur,enabled:true,brighten:false,lum:99}];
+  segs[0].srcDur+=segs[0].srcStart-srcStart;segs[0].srcStart=srcStart;
+  var last=segs[segs.length-1];
+  last.srcDur=(srcStart+srcDur)-last.srcStart;
+  /* nunca esconder a parte inteira: no máximo 42% dela fica translúcida (o trecho mais escuro) */
+  var darkTotal=segs.filter(function(x){return !x.enabled}).reduce(function(m,x){return m+x.srcDur},0);
+  var cap=srcDur*0.42;
+  if(darkTotal>cap){
+    var allowed=cap;
+    segs.filter(function(x){return !x.enabled}).sort(function(a,b){return a.lum-b.lum}).forEach(function(x){
+      if(allowed<=0.05){x.enabled=true;x.brighten=true}
+      else if(x.srcDur>allowed){
+        var rest={srcStart:x.srcStart+allowed,srcDur:x.srcDur-allowed,enabled:true,brighten:true,lum:x.lum};
+        x.srcDur=allowed;allowed=0;
+        segs.splice(segs.indexOf(x)+1,0,rest);
+      }else allowed-=x.srcDur;
+    });
+    segs.sort(function(a,b){return a.srcStart-b.srcStart});
+  }
+  var merged=[];
+  segs.forEach(function(x){
+    var prev=merged[merged.length-1];
+    if(prev&&prev.enabled===x.enabled&&prev.brighten===x.brighten)prev.srcDur+=x.srcDur;
+    else merged.push({srcStart:x.srcStart,srcDur:x.srcDur,enabled:x.enabled,brighten:x.brighten,lum:x.lum});
+  });
+  return merged;
+}
+function finishAutoEdit(rec,bins){
   var total=Math.max(12,rec.dur||60);
   var isTreino=camMode==="treino";
   var tpl=AUTO_TEMPLATES[autoTemplate]||AUTO_TEMPLATES.personalizado;
@@ -1578,36 +1845,83 @@ function finishAutoEdit(rec){
     durSec:Math.round(total),sizeKB:Math.max(18,total*90),
     photoMode:"Ajustar",photoDur:4.5,transDur:1.5,clips:[],modified:Date.now()};
   var parts=isTreino?tpl.parts:[
-    {lab:"Abertura",frac:.15,speed:1,text:name.toUpperCase(),cap:""},
-    {lab:"Parte principal",frac:.55,speed:1,text:"",cap:""},
-    {lab:"Detalhe em câmera lenta",frac:.15,speed:.5,text:"",cap:""},
-    {lab:"Encerramento",frac:.15,speed:1,text:"K-EDITOR",cap:""}
+    {lab:"Abertura (fala)",frac:.15,speed:1,speech:true,musicVol:12,trans:"Zoom",transDur:.6,text:name.toUpperCase(),cap:""},
+    {lab:"Melhor parte principal",frac:.55,speed:1,speech:false,musicVol:36,trans:"Deslizar",transDur:.5,text:"",cap:"",gapAfter:{frac:.03,reason:"Parte escura / fraca — fora da edição"}},
+    {lab:"Detalhe em câmera lenta — melhor parte",frac:.15,speed:.5,speech:false,musicVol:32,trans:"Zoom suave",transDur:.8,text:"",cap:""},
+    {lab:"Encerramento (fala)",frac:.15,speed:1,speech:true,musicVol:12,trans:"Dissolver",transDur:.8,text:"K-EDITOR",cap:""}
   ];
+  var threshold=34;
+  if(bins&&bins.length){
+    var lums=bins.map(function(b){return b.lum}).sort(function(a,b){return a-b});
+    var median=lums[Math.floor(lums.length/2)];
+    threshold=Math.max(20,Math.min(40,median*0.52));
+  }
+  var gapTotal=parts.reduce(function(m,part){return m+(part.gapAfter?part.gapAfter.frac:0)},0);
+  var visibleScale=1-gapTotal;
   var offset=0,start=0;
-  parts.forEach(function(part,idx){
-    var srcDur=Math.max(2,total*part.frac);
-    var dur=srcDur/part.speed;
-    p.clips.push(clip("video","video",part.lab,start,dur,{
-      url:rec.url,file:rec.name,offset:offset,speed:part.speed,
-      filter:isTreino?tpl.filter:1,trans:idx===0?"Nenhuma":"Fade"
+  function addAudio(part,segStart,segDur,enabled,reason){
+    if(!enabled){
+      p.clips.push(clip("audio","audio","Som da parte fora — translúcido",segStart,segDur,
+        {volume:8,enabled:false,reason:reason}));
+      return;
+    }
+    if(part.speech){
+      p.clips.push(clip("audio","audio","Fala do treinador/alunos — música do ambiente baixada",segStart,segDur,
+        {speech:true,volume:90}));
+    }else{
+      p.clips.push(clip("audio","audio","Som do ambiente baixado (evitar direito autoral)",segStart,segDur,
+        {volume:8}));
+    }
+    p.clips.push(clip("music","audio",
+      part.speech?"Música de treino sem direitos autorais — abaixada p/ fala (ducking)":"Música de treino sem direitos autorais",
+      segStart,segDur,{volume:part.musicVol==null?(part.speech?12:38):part.musicVol,ducking:true,royaltyFree:true}));
+  }
+  function addSegment(part,srcStart,srcDur,enabled,reason,brighten,isFirst){
+    var timelineDur=enabled?srcDur/part.speed:Math.min(6,Math.max(1.2,srcDur));
+    p.clips.push(clip("video","video",enabled?part.lab:reason,start,timelineDur,{
+      url:rec.url,file:rec.name,offset:srcStart,srcDur:srcDur,speed:part.speed,
+      filter:isTreino?tpl.filter:1,trans:isFirst?(part.trans||"Dissolver"):"Corte seco",
+      transDur:part.transDur||0.5,speech:!!part.speech,
+      volume:part.speech?90:8,enabled:enabled,reason:enabled?"":reason,brighten:!!brighten
     }));
-    if(part.text)p.clips.push(clip("layer","text",part.text,start+0.3,Math.max(2,dur-0.6),{text:part.text}));
-    if(part.cap)p.clips.push(clip("layer","caption","Legenda: "+part.cap,start+0.4,Math.max(2,dur-0.8),{text:part.cap}));
-    offset+=srcDur;start+=dur;
+    addAudio(part,start,timelineDur,enabled,reason);
+    start+=timelineDur;
+    return timelineDur;
+  }
+  parts.forEach(function(part){
+    var srcDurTotal=Math.max(2,total*part.frac*visibleScale);
+    var partStart=start,partTimelineDur=0,first=true;
+    splitByBrightness(offset,srcDurTotal,bins,threshold).forEach(function(seg){
+      partTimelineDur+=addSegment(part,seg.srcStart,seg.srcDur,seg.enabled,
+        "Parte escura — fora da edição",seg.brighten,first);
+      first=false;
+    });
+    if(part.text)p.clips.push(clip("layer","text",part.text,partStart+0.3,Math.max(2,Math.min(partTimelineDur-0.6,6)),{text:part.text}));
+    if(part.cap)p.clips.push(clip("layer","caption","Legenda: "+part.cap,partStart+0.4,Math.max(2,Math.min(partTimelineDur-0.8,8)),{text:part.cap}));
+    offset+=srcDurTotal;
+    if(part.gapAfter){
+      var gapSrc=Math.max(1.5,total*part.gapAfter.frac);
+      addSegment({lab:part.gapAfter.reason,speed:1,speech:false,trans:"Corte seco",transDur:.3},
+        offset,gapSrc,false,part.gapAfter.reason,false,false);
+      offset+=gapSrc;
+    }
   });
   p.clips.push(clip("layer","sticker","Adesivo ★",1,3,{sticker:"★"}));
-  p.clips.push(clip("audio","audio",autoTemplate==="motivacao"?"Trilha motivação":"Trilha do treino",0,start,{volume:55}));
   projects.unshift(p);
   closeSheet();renderHome();
   openEditor(p.id,false);
+  pxPerSec=start>70?Math.max(2,Math.min(26,Math.round(1000/start))):26;
+  var zoom=$("#zoom");if(zoom){zoom.value=pxPerSec;$("#zoomLab").textContent=pxPerSec+"px/s"}
   playhead=0;selId=null;renderTimeline();updatePreview();updateTransport();syncBars();
-  toast("Edição pronta ("+tpl.name+") na linha do tempo — toque nos clipes para mexer");
+  toast("Edição profissional pronta ("+tpl.name+"): visível "+fmtDur(visibleDur())
+    +" · "+disabledCount()+" trecho(s) translúcido(s) na linha do tempo · música sem direitos com ducking nas falas");
 }
 /* ---------- IA DO K-EDITOR ---------- */
 $("#aiFab").onclick=function(){$("#aiPanel").classList.toggle("open")};
 document.querySelectorAll("[data-ai]").forEach(function(b){b.onclick=function(){
   var a=b.dataset.ai;$("#aiPanel").classList.remove("open");
   if(a==="treino")openCamera("treino");
+  if(a==="modelos"){renderSectors();$("#drawer").classList.add("open");var o=$("#opts-ktp");if(o)o.classList.add("open")}
   if(a==="new")openCreate();
   if(a==="rotate")rotateScreen();
   if(a==="apps"){renderSectors();$("#drawer").classList.add("open")}
