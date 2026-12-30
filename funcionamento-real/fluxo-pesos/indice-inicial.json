@@ -1,0 +1,1485 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.086381+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 103,
+      "bytes": 96354,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 284,
+      "sha": "6dcd01a818c5319d08ff7beb408bf4b911af2392",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 241,
+      "sha": "41592f6936be338561d664922300a6b43d70004b",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 782,
+      "sha": "37bd7a0b561da616c6605c0348ad7d231efad9af",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3555,
+      "sha": "0d3b86c5e95b3689398abff602430daf2f7da324",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 204,
+      "sha": "86bd3074521ba260a91b0fc08f85666326e8faab",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1272,
+      "sha": "a692cde51c1350430c93ea83c3577e6eef500db7",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/cortar-imagem.js",
+      "tamanho": 640,
+      "sha": "b0695265b72758177e4a7431b08611d9384719c8",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/cortar-imagem.py",
+      "tamanho": 398,
+      "sha": "cb3a5d3597cc15349acb3b107bc22b12db3da255",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/cortar-imagem.schema.json",
+      "tamanho": 184,
+      "sha": "f5df5201d3942497362147a8024b890201a016ce",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/exportar-imagem.js",
+      "tamanho": 650,
+      "sha": "5371922733dd2447ce1b827ecd2bfc50a9f958a0",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/exportar-imagem.py",
+      "tamanho": 404,
+      "sha": "390da0c767f32eb46ad4ce83257b2fd07fb1c704",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/exportar-imagem.schema.json",
+      "tamanho": 186,
+      "sha": "8b4d5b8892bd0b3ff648d1799f19b11c4f6af64b",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/filtrar-imagem.js",
+      "tamanho": 645,
+      "sha": "050c967d9171b68607b9702e1589370282d292d7",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/filtrar-imagem.py",
+      "tamanho": 401,
+      "sha": "435d5e16420d12a9f840b02038ef5c48128ffa67",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/filtrar-imagem.schema.json",
+      "tamanho": 185,
+      "sha": "7d1ee61890df3d3ebd1ee71b31987687ca6cedc1",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/remover-fundo-base.js",
+      "tamanho": 665,
+      "sha": "939328e4ae3141d2602295f2c051946bed556a37",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/remover-fundo-base.py",
+      "tamanho": 413,
+      "sha": "4bdfc49314915aac825108b98d71bb3455b3aa02",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/remover-fundo-base.schema.json",
+      "tamanho": 189,
+      "sha": "826121158af98000aca0c1b27b569c128459fb55",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/texto-na-imagem.js",
+      "tamanho": 650,
+      "sha": "5c1e5bf5dda0c9661c065a2c200014190e50d3d5",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/texto-na-imagem.py",
+      "tamanho": 404,
+      "sha": "80fcf270859c4ba1c8130fec2f775a63ab0133dc",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/imagem/texto-na-imagem.schema.json",
+      "tamanho": 186,
+      "sha": "59e5c8594b447ace94c4d7851c6ba89620f6616e",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/cortar-video.js",
+      "tamanho": 631,
+      "sha": "706c7bcc67df145cf9cb7dd29cbb9b517776f1fc",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/cortar-video.py",
+      "tamanho": 393,
+      "sha": "841800f6436b83369e4efa8920c73d8e80c3973a",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/cortar-video.schema.json",
+      "tamanho": 182,
+      "sha": "e3f801032cb30647d7c2c3cb3a79300641c0badb",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/exportar-video.js",
+      "tamanho": 641,
+      "sha": "6e895ddfab5d826145ea3f5bcb6a4e0c3abd23a5",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/exportar-video.py",
+      "tamanho": 399,
+      "sha": "4920806a957858a8f8fcb86ae31e4fab5ca9c2a2",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/exportar-video.schema.json",
+      "tamanho": 184,
+      "sha": "d0e275af0e37ec0f3342f77ec5bbb790b80e9e30",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/extrair-audio.js",
+      "tamanho": 636,
+      "sha": "b307427419fb759d8a83fdded2521722588d6ce8",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/extrair-audio.py",
+      "tamanho": 396,
+      "sha": "1d31f6f2d066713913a65d3333c7eb9ca7d8c576",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/extrair-audio.schema.json",
+      "tamanho": 183,
+      "sha": "d1f5b8e3d3bbb5a2787afdea13ac65da3c52dd44",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/juntar-video.js",
+      "tamanho": 631,
+      "sha": "c7b5f9dde20f40d8f6c2c306c6b6259d9e74ae9b",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/juntar-video.py",
+      "tamanho": 393,
+      "sha": "0c321d02968d86be5c295e0ae54af36263fbccea",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/juntar-video.schema.json",
+      "tamanho": 182,
+      "sha": "926c6c51ce2dee755058eaa47d148746760fb300",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/legendar-video.js",
+      "tamanho": 641,
+      "sha": "ca05a489cae453b97d4606ac5e911022304638b4",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/legendar-video.py",
+      "tamanho": 399,
+      "sha": "f68e1895b2d8df0d342d946f88b7966d22aea86e",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/video/legendar-video.schema.json",
+      "tamanho": 184,
+      "sha": "f692c7969be30c56a02a15cd993a654335d8b1bb",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/cortar-audio.js",
+      "tamanho": 631,
+      "sha": "1c1889da65380e3c1a2e1dc78a782b60d9a9f94a",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/cortar-audio.py",
+      "tamanho": 393,
+      "sha": "91fa8cac235373b9d7884bbf87f56cc596307801",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/cortar-audio.schema.json",
+      "tamanho": 182,
+      "sha": "c218753fe9f7985ae1bafde52cc20de86cbbc1f2",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/exportar-audio.js",
+      "tamanho": 641,
+      "sha": "dd74760634b53aebcbf49fb72d6a8d7b3fd17853",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/exportar-audio.py",
+      "tamanho": 399,
+      "sha": "c65dd1c9fa7609bb28d6f4c0a4af583a80165e8d",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/exportar-audio.schema.json",
+      "tamanho": 184,
+      "sha": "f743dde09f93f3c4403db8770f616ef5a50f5461",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/limpar-audio.js",
+      "tamanho": 631,
+      "sha": "79027a3fee97b0108017177d196328b1b1152559",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/limpar-audio.py",
+      "tamanho": 393,
+      "sha": "a1ce7ff9090ca2aad792051870d1186213172706",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/limpar-audio.schema.json",
+      "tamanho": 182,
+      "sha": "d6b0f992f8a2e0372843dd9fbc1b949abef1213f",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/normalizar-volume.js",
+      "tamanho": 656,
+      "sha": "b7039f544af4fe65c12dbc3ebfd449ca24150ad2",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/normalizar-volume.py",
+      "tamanho": 408,
+      "sha": "1eb789d96c205edbbefaa6ff57d8e1b24502e23b",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/normalizar-volume.schema.json",
+      "tamanho": 187,
+      "sha": "4ec33995aaa482a470c23d264b1d4098e86c87f3",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/pedir-transcricao.js",
+      "tamanho": 656,
+      "sha": "05acf12f3596d5fa83959f5d4adf3e24a3653e1d",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/pedir-transcricao.py",
+      "tamanho": 408,
+      "sha": "4db61fc603ed03dbe1e0e41a6830fd537d9078cc",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/audio/pedir-transcricao.schema.json",
+      "tamanho": 187,
+      "sha": "030923d92817abf737d47b6b1e5410a6cd32adc0",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/adicionar-camada.js",
+      "tamanho": 659,
+      "sha": "a628d0b925b58d477c658650395c067f43de4361",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/adicionar-camada.py",
+      "tamanho": 409,
+      "sha": "0b255ea9b66164c3b50676b659ebf954dbbc2459",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/adicionar-camada.schema.json",
+      "tamanho": 188,
+      "sha": "895b8eacbfa73e377d275c79aec8700f0a3bc4b8",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/historico-desfazer.js",
+      "tamanho": 669,
+      "sha": "51ac49b1823100313eeda626e72f272893f18220",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/historico-desfazer.py",
+      "tamanho": 415,
+      "sha": "f3fdb6ff97ed8afb23a3fdb6157ed1740a4a3cf5",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/historico-desfazer.schema.json",
+      "tamanho": 190,
+      "sha": "f7c2656dd6edafbcc2a1b0f14ef2f85814f7e216",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/mover-camada.js",
+      "tamanho": 639,
+      "sha": "e03e94c52a5caa32c4cce9ce11c1332a8fab9cd3",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/mover-camada.py",
+      "tamanho": 397,
+      "sha": "73c05fffebaa242e86859dbde1cac352dad10ef8",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/mover-camada.schema.json",
+      "tamanho": 184,
+      "sha": "55484d3c3b15e661a5dba745638758398045f7cb",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/opacidade.js",
+      "tamanho": 624,
+      "sha": "4053937ee0008c08e8e39bbe19500187b5231ad9",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/opacidade.py",
+      "tamanho": 388,
+      "sha": "22455e988b9a52a490870132a7c7def399623261",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/opacidade.schema.json",
+      "tamanho": 181,
+      "sha": "3352eca840d77a19847911c8881fb8dc6ef70eb9",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/salvar-projeto.js",
+      "tamanho": 649,
+      "sha": "b6ab303155623eee4730f2e6178546803b69791e",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/salvar-projeto.py",
+      "tamanho": 403,
+      "sha": "cfb39cafc08993263394c18ce06ac72e58eaa35a",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/modulos/camadas/salvar-projeto.schema.json",
+      "tamanho": 186,
+      "sha": "24a6d4aff089ea0c67973af83eff37657b40173c",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/audio-cortar-audio.md",
+      "tamanho": 159,
+      "sha": "f51fb13935d64158456d2b5e0426e74dd7f6e12a",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/audio-exportar-audio.md",
+      "tamanho": 163,
+      "sha": "5728f64eaa639bcc12d50727718e6d428bb95ae0",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/audio-limpar-audio.md",
+      "tamanho": 159,
+      "sha": "29ea5f79175230574c001ab63fd38b8fcac8d9e2",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/audio-normalizar-volume.md",
+      "tamanho": 169,
+      "sha": "23782bb3715231c76a0d59f58591094a6029c48e",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/audio-pedir-transcricao.md",
+      "tamanho": 169,
+      "sha": "3f59d9493c35a783e20f1d614c5fdccc516b27d4",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/camadas-adicionar-camada.md",
+      "tamanho": 167,
+      "sha": "a5e6d298910e15b506873d5a77df9b18e6ec7a35",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/camadas-historico-desfazer.md",
+      "tamanho": 171,
+      "sha": "af4bd77f7552611024a2f9935ae455badcd50440",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/camadas-mover-camada.md",
+      "tamanho": 159,
+      "sha": "8099651ba7e6167a3ae6aa65d2a44bcd5871aca9",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/camadas-opacidade.md",
+      "tamanho": 153,
+      "sha": "c989826cf48e087001a99fc15fc9508020cf765f",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/camadas-salvar-projeto.md",
+      "tamanho": 163,
+      "sha": "ac10a0b4c50cb78bf1f569186f3766399b750df1",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/imagem-cortar-imagem.md",
+      "tamanho": 161,
+      "sha": "45f3739ad3ab571e45b8c0f076da6afd78677265",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/imagem-exportar-imagem.md",
+      "tamanho": 165,
+      "sha": "87785ce756a0500a07f9d1f317222c43ae87fbc3",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/imagem-filtrar-imagem.md",
+      "tamanho": 163,
+      "sha": "943f4aa0917d8a5df5a812fb8696a05cbb2ee017",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/imagem-remover-fundo-base.md",
+      "tamanho": 171,
+      "sha": "c3ea92cb1b5c347895dfd547366fd0fa23c2edf2",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/imagem-texto-na-imagem.md",
+      "tamanho": 165,
+      "sha": "18ba5be892b1f25c6c382ee799b6d89934f36735",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/video-cortar-video.md",
+      "tamanho": 159,
+      "sha": "65853999d7318f68b71670b8d2237ba694daf1a7",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/video-exportar-video.md",
+      "tamanho": 163,
+      "sha": "4e6846714dc39d081c99182d3251eb6ce60415bb",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/video-extrair-audio.md",
+      "tamanho": 161,
+      "sha": "082c1102ddb1c292723b54b6874c2368e86bfe41",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/video-juntar-video.md",
+      "tamanho": 159,
+      "sha": "56f8e97a8a6a70863600f73da884ef28be632960",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/testes/video-legendar-video.md",
+      "tamanho": 163,
+      "sha": "82648f0ae573a401a2e6a1c3963b13f25b23dd19",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 836,
+      "sha": "e2f51acd665bae925b3f94732fe85d8d59c20763",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12927,
+      "sha": "d77d4f220f4b02da48f2e200b60ba970f95dbd75",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4814,
+      "sha": "8cd5b03e12962eb27a1f11714f7cbfb51d82a520",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2425,
+      "sha": "3fa3be317600b63bf6f75d0104ac3669ea3800fc",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12646,
+      "sha": "247457a9f457b494d9ca371e8f158d418ee4f8e9",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12626,
+      "sha": "210c43dc19c4a998700e19287e7c553acce2fce0",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "keditor",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2089,
+      "sha": "99c7192e77c530aea23061762d5522fecf1174a9",
+      "dona": "keditor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
