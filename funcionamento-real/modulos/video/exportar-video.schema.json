@@ -1,0 +1,12 @@
+{
+  "funcao": "exportar-video",
+  "categoria": "video",
+  "dona": "K-EDITOR",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

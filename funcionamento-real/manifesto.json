@@ -1,0 +1,59 @@
+{
+  "ia": "K-EDITOR",
+  "repo": "korvil-app/keditor",
+  "funcao": "imagem e video",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "ffmpeg.wasm",
+      "url": "https://github.com/ffmpegwasm/ffmpeg.wasm",
+      "licenca": "MIT wrapper; core LGPL/GPL",
+      "uso": "video navegador"
+    },
+    {
+      "nome": "Fabric.js",
+      "url": "https://github.com/fabricjs/fabric.js",
+      "licenca": "MIT",
+      "uso": "imagem canvas"
+    }
+  ],
+  "categorias": {
+    "imagem": [
+      "cortar-imagem",
+      "filtrar-imagem",
+      "texto-na-imagem",
+      "remover-fundo-base",
+      "exportar-imagem"
+    ],
+    "video": [
+      "cortar-video",
+      "juntar-video",
+      "legendar-video",
+      "extrair-audio",
+      "exportar-video"
+    ],
+    "audio": [
+      "limpar-audio",
+      "cortar-audio",
+      "normalizar-volume",
+      "pedir-transcricao",
+      "exportar-audio"
+    ],
+    "camadas": [
+      "adicionar-camada",
+      "mover-camada",
+      "opacidade",
+      "historico-desfazer",
+      "salvar-projeto"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

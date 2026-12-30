@@ -1,0 +1,12 @@
+{
+  "funcao": "remover-fundo-base",
+  "categoria": "imagem",
+  "dona": "K-EDITOR",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

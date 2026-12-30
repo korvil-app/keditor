@@ -1,0 +1,12 @@
+{
+  "funcao": "salvar-projeto",
+  "categoria": "camadas",
+  "dona": "K-EDITOR",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

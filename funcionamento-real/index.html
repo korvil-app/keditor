@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-EDITOR — Funcionamento Real</title><style>body{background:#05010d;color:#eee;font-family:system-ui;margin:0;padding:20px}h1{color:#c084fc}a{color:#22d3ee}button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:12px 16px;margin:4px;font-size:16px}textarea{width:100%;background:#120826;color:#fff;border:1px solid #7c3aed;border-radius:10px;padding:12px;box-sizing:border-box}pre{white-space:pre-wrap;background:#0d0520;padding:12px;border-radius:10px}</style></head><body>
+<h1>⚡ K-EDITOR — Funcionamento Real</h1><p>imagem e video. Todas as IAs combinadas, um dono por função, ativação automática ao abrir. Entender, conversar, viver e falar.</p>
+<button onclick="baixar()">⬇ Baixar arquivo completo</button><button onclick="copiar()">📋 Copiar código completo</button><button onclick="estado()">🔌 Estado do aparelho</button><button onclick="falar()">🔊 Falar</button>
+<h2>Testar agora</h2><textarea id="entrada" rows="3">entender conversar viver falar</textarea>
+<button onclick="testar()">▶ Executar função desta IA</button><button onclick="compactar()">🗜 Compactar sem perda e provar</button><button onclick="buscar()">🔎 Buscar código aberto no GitHub</button>
+<pre id="saida">ligando automático...</pre><h2>Peças de código aberto com licença</h2><ul><li><a href="https://github.com/ffmpegwasm/ffmpeg.wasm">ffmpeg.wasm</a> — MIT wrapper; core LGPL/GPL — video navegador</li><li><a href="https://github.com/fabricjs/fabric.js">Fabric.js</a> — MIT — imagem canvas</li></ul><h2>Funções desta IA</h2><ul><li><b>imagem</b>: cortar-imagem, filtrar-imagem, texto-na-imagem, remover-fundo-base, exportar-imagem</li><li><b>video</b>: cortar-video, juntar-video, legendar-video, extrair-audio, exportar-video</li><li><b>audio</b>: limpar-audio, cortar-audio, normalizar-volume, pedir-transcricao, exportar-audio</li><li><b>camadas</b>: adicionar-camada, mover-camada, opacidade, historico-desfazer, salvar-projeto</li></ul>
+<script type="module">
+import {estadoAparelho,corrigirTexto,compactarSemPerda,descompactarProvar,buscarGithubAberto} from "./nucleo.js";
+const saida=document.getElementById("saida");
+window.estado=()=>saida.textContent=JSON.stringify(estadoAparelho(),null,2);
+window.testar=()=>saida.textContent="K-EDITOR entendeu: "+corrigirTexto(document.getElementById("entrada").value)+"\nFunção: imagem e video";
+window.falar=()=>{const u=new SpeechSynthesisUtterance("K-EDITOR funcionando. "+document.getElementById("entrada").value);u.lang="pt-BR";speechSynthesis.speak(u)};
+window.compactar=async()=>{const t=document.getElementById("entrada").value.repeat(20);const c=await compactarSemPerda(t);const p=await descompactarProvar(c.pacote);saida.textContent=JSON.stringify({formato:c.formato,original:c.original,compactado:c.bytes,voltouIgual:p.igual},null,2)};
+window.buscar=async()=>{try{saida.textContent=JSON.stringify(await buscarGithubAberto("imagem e video"),null,2)}catch(e){saida.textContent="GitHub: "+e.message}};
+window.baixar=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="keditor-funcionamento-real.html";a.click()};
+window.copiar=async()=>{await navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);saida.textContent="Código completo copiado."};
+estado();
+</script></body></html>

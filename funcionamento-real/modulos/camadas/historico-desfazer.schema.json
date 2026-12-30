@@ -1,0 +1,12 @@
+{
+  "funcao": "historico-desfazer",
+  "categoria": "camadas",
+  "dona": "K-EDITOR",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
