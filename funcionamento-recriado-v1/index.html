@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-EDITOR — Imagem e vídeo</title><style>*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,Arial,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}.card{background:#101024;border:1px solid #ff4081;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#ff4081;color:#000;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#1c1c38;color:#eef;border:1px solid #ff4081}input,textarea,select{width:100%;background:#0a0a1c;color:#eef;border:1px solid #444;border-radius:10px;padding:10px;margin:5px 0}
+small{color:#aab}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs button{opacity:.55}.tabs button.on{opacity:1}
+details{background:#101024;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.switch{float:right}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ff4081;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+img.logo{width:54px;height:54px;object-fit:contain;vertical-align:middle}video,canvas,img.prev{max-width:100%;border-radius:14px;background:#000}
+.orb{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 35%,#fff,#ff4081 45%,#000);animation:p 2s infinite alternate}
+@keyframes p{from{transform:scale(.94)}to{transform:scale(1.05)}}.bar{height:14px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff4081}
+a{color:#ff4081}</style></head><body>
+<img class="logo" src="../icon.svg" onerror="this.remove()" alt=""> <b>K-EDITOR — Imagem e vídeo</b>
+<p><small>Funcionamento recriado de forma original para o KORVIL, grátis e no navegador, sem chave paga. Limites reais no README desta pasta.</small></p>
+<div class="tabs row"><button class="on">Imagem</button><button onclick="toast('Vídeo logo abaixo')">Vídeo</button></div>
+<h2>Gerar imagem da descrição</h2><input id="prompt" placeholder="Descreva tema, ação e câmera">
+<div class="row"><select id="res" style="width:auto"><option>720P</option><option>1080P</option></select>
+<select id="prop" style="width:auto"><option>9:16</option><option>1:1</option><option>16:9</option></select>
+<select id="dur" style="width:auto"><option>5s</option><option>10s</option></select></div>
+<p><small>Custo antes de gerar: <b>0</b> (geração local no aparelho).</small></p>
+<button onclick="gerar()">Gerar imagem</button><button class="sec" onclick="baixar()">Baixar</button>
+<canvas id="cv" width="540" height="960"></canvas>
+<h2>Editar imagem</h2><input type="file" accept="image/*" id="file">
+<label>Brilho <input type="range" id="brilho" min="50" max="150" value="100"></label>
+<label>Contraste <input type="range" id="contraste" min="50" max="150" value="100"></label>
+<label>Zoom (ampliação local) <input type="range" id="zoom" min="1" max="3" step="0.1" value="1"></label>
+<h2>Gerar vídeo</h2><button onclick="video()">Gerar vídeo da imagem (WebM)</button><div id="vidOut"></div><div class="toast" id="toast"></div>
+<script>const $=id=>document.getElementById(id);function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+function seed(s){let h=9;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h*1103515245+12345)>>>0;return h/4294967296}}
+function gerar(){const c=$('cv'),x=c.getContext('2d');const p=$('prop').value;
+ c.width=p==='16:9'?960:540;c.height=p==='9:16'?960:p==='1:1'?540:540;
+ const r=seed($('prompt').value||'korvil');const g=x.createLinearGradient(0,0,c.width,c.height);
+ g.addColorStop(0,'hsl('+(r()*360)+',90%,18%)');g.addColorStop(1,'hsl('+(r()*360)+',90%,45%)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<70;i++){x.beginPath();x.arc(r()*c.width,r()*c.height,2+r()*70,0,7);x.fillStyle='hsla('+(r()*360)+',100%,70%,.35)';x.fill()}
+ x.fillStyle='#fff';x.font='bold 34px system-ui';x.textAlign='center';
+ const words=($('prompt').value||'KORVIL').split(' ');let line='',y=c.height/2;
+ words.forEach(w=>{if((line+w).length>18){x.fillText(line,c.width/2,y);y+=42;line=''}line+=w+' '});x.fillText(line,c.width/2,y);toast('Imagem gerada')}
+function baixar(){const a=document.createElement('a');a.download='keditor.png';a.href=$('cv').toDataURL();a.click()}
+let imgEl=new Image();$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;imgEl.onload=editar;imgEl.src=URL.createObjectURL(f)};
+function editar(){const c=$('cv'),x=c.getContext('2d');x.filter='brightness('+$('brilho').value+'%) contrast('+$('contraste').value+'%)';
+ const z=+$('zoom').value,w=c.width*z,h=c.height*z;x.drawImage(imgEl,(c.width-w)/2,(c.height-h)/2,w,h)}
+['brilho','contraste','zoom'].forEach(id=>$(id).oninput=()=>{if(imgEl.src)editar()});
+function video(){const c=$('cv');if(!c.captureStream)return toast('Este navegador não grava vídeo do canvas');
+ const rec=new MediaRecorder(c.captureStream(30));const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+  $('vidOut').innerHTML='<video controls src="'+url+'"></video><br><a download="keditor.webm" href="'+url+'">Baixar vídeo</a>';toast('Vídeo gerado')};
+ rec.start();let t=0;const iv=setInterval(()=>{t+=.1;const x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.08)';x.beginPath();
+  x.arc(c.width/2+Math.sin(t*3)*120,c.height/2+Math.cos(t*3)*120,60,0,7);x.fill()},100);
+ setTimeout(()=>{clearInterval(iv);rec.stop()},parseInt($('dur').value)*1000);toast('Gerando vídeo...')}
+gerar();</script></body></html>
